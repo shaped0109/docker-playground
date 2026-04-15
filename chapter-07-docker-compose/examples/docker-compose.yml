@@ -1,0 +1,22 @@
+version: "3.8"
+
+# A simple example: nginx serving static files + a whoami service
+# Run with: docker compose up -d
+# Visit: http://localhost:8080 and http://localhost:8081
+
+services:
+  web:
+    image: nginx:alpine
+    container_name: compose-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
+  whoami:
+    image: traefik/whoami
+    container_name: compose-whoami
+    ports:
+      - "8081:80"
+    restart: unless-stopped

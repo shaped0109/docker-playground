@@ -1,0 +1,37 @@
+# Dependencies — never copy these into the build context
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Version control
+.git
+.gitignore
+
+# Environment files — NEVER include these in images
+.env
+.env.*
+!.env.example
+
+# Build output — the multi-stage build handles this
+dist
+build
+
+# Test files — not needed at runtime
+coverage
+__tests__
+*.test.ts
+*.spec.ts
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Logs
+*.log
+logs/
+
+# Documentation
+*.md
+docs/
